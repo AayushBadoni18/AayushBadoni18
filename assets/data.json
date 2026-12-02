@@ -28,12 +28,12 @@
  "lc": {
   "solved": {
    "All": 401,
-   "Easy": 96,
-   "Medium": 242,
+   "Easy": 95,
+   "Medium": 243,
    "Hard": 63
   },
   "streak": 27,
-  "active_days": 162,
+  "active_days": 161,
   "badges": [
    {
     "name": "100 Days Badge 2026",
@@ -50,8 +50,8 @@
   ]
  },
  "cc": {
-  "rating": 1588,
-  "max": 1588,
+  "rating": 1765,
+  "max": 1765,
   "contests": [
    {
     "code": "START254D",
@@ -64,6 +64,24 @@
     "date": "2026-09-30",
     "rating": 1588,
     "rank": 403
+   },
+   {
+    "code": "START259C",
+    "date": "2026-10-07",
+    "rating": 1694,
+    "rank": 246
+   },
+   {
+    "code": "START260B",
+    "date": "2026-10-14",
+    "rating": 1726,
+    "rank": 584
+   },
+   {
+    "code": "START266B",
+    "date": "2026-11-25",
+    "rating": 1765,
+    "rank": 181
    }
   ],
   "solved": 26
@@ -1902,6 +1920,11 @@
    ],
    [
     "2026-12-01",
+    0,
+    0
+   ],
+   [
+    "2026-12-02",
     0,
     0
    ]
