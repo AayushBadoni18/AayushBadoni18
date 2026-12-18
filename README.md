@@ -2,7 +2,7 @@
 
 <p align="center">
 <img src="assets/hero.svg" width="830" alt="Aayush Badoni. Competitive programmer, software engineer, designer. B.E. Information Technology, Army Institute of Technology Pune, class of 2028. Open to SDE internships for summer 2027."><br>
-<a href="mailto:iamaayushbadoni1@gmail.com"><img src="assets/btn-email.svg" width="330" alt="Email iamaayushbadoni1@gmail.com"></a><a href="https://www.linkedin.com/in/aayushbadoni/"><img src="assets/btn-linkedin.svg" width="166" alt="LinkedIn"></a><br>
+<a href="https://aayush-badoni.vercel.app/"><img src="assets/btn-site.svg" width="307" alt="Portfolio website: https://aayush-badoni.vercel.app/"></a><a href="mailto:iamaayushbadoni1@gmail.com"><img src="assets/btn-email.svg" width="330" alt="Email iamaayushbadoni1@gmail.com"></a><a href="https://www.linkedin.com/in/aayushbadoni/"><img src="assets/btn-linkedin.svg" width="166" alt="LinkedIn"></a><br>
 <a href="https://codeforces.com/profile/AayushBadoni2005"><img src="assets/btn-cf.svg" width="174" alt="Codeforces profile"></a><a href="https://leetcode.com/u/AayushBadoni2005/"><img src="assets/btn-lc.svg" width="156" alt="LeetCode profile"></a><a href="https://www.codechef.com/users/aayushbadoni18"><img src="assets/btn-cc.svg" width="156" alt="CodeChef profile"></a><a href="https://www.hackerrank.com/profile/AayushBadoni2005"><img src="assets/btn-hr.svg" width="174" alt="HackerRank profile"></a>
 </p>
 
