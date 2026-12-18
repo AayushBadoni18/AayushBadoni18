@@ -28,7 +28,7 @@ CODECHEF = "aayushbadoni18"
 HACKERRANK = "AayushBadoni2005"
 HACKERRANK_STARS = 6  # HackerRank has no public API; edit by hand
 EMAIL = "iamaayushbadoni1@gmail.com"
-LINKEDIN = "https://www.linkedin.com/in/aayush-badoni-404612321/"
+LINKEDIN = "https://www.linkedin.com/in/aayushbadoni/"
 URLS = {"cf": f"https://codeforces.com/profile/{CODEFORCES}", "lc": f"https://leetcode.com/u/{LEETCODE}/",
         "cc": f"https://www.codechef.com/users/{CODECHEF}", "hr": f"https://www.hackerrank.com/profile/{HACKERRANK}"}
 
@@ -120,9 +120,35 @@ def fetch_leetcode():
          'badges{displayName icon} userCalendar{streak totalActiveDays} } }' % LEETCODE)
     u = json.loads(get("https://leetcode.com/graphql", json.dumps({"query": q}).encode(),
                        {"Content-Type": "application/json"}))["data"]["matchedUser"]
-    return {"solved": {x["difficulty"]: x["count"] for x in u["submitStats"]["acSubmissionNum"]},
-            "streak": u["userCalendar"]["streak"], "active_days": u["userCalendar"]["totalActiveDays"],
-            "badges": [{"name": b["displayName"], "icon": urllib.parse.urljoin("https://leetcode.com", b["icon"])} for b in u["badges"]]}
+    out = {"solved": {x["difficulty"]: x["count"] for x in u["submitStats"]["acSubmissionNum"]},
+           "streak": u["userCalendar"]["streak"], "active_days": u["userCalendar"]["totalActiveDays"],
+           "badges": [{"name": b["displayName"], "icon": urllib.parse.urljoin("https://leetcode.com", b["icon"])} for b in u["badges"]]}
+    try:  # extras for the portfolio site; optional, so the README never depends on them
+        out.update(fetch_leetcode_extra())
+    except Exception as e:
+        print(f"warning: leetcode extras skipped ({e!r})")
+    return out
+
+
+def fetch_leetcode_extra():
+    """Submissions per day (this year and last), global ranking, question totals and contest standing."""
+    year = dt.date.today().year
+    cal = " ".join(f"y{y}: userCalendar(year:{y}){{ submissionCalendar }}" for y in (year - 1, year))
+    q = ('{ matchedUser(username:"%s"){ %s profile{ranking} } allQuestionsCount{difficulty count} '
+         'userContestRanking(username:"%s"){ attendedContestsCount rating globalRanking topPercentage } '
+         'userContestRankingHistory(username:"%s"){ attended } }' % (LEETCODE, cal, LEETCODE, LEETCODE))
+    d = json.loads(get("https://leetcode.com/graphql", json.dumps({"query": q}).encode(),
+                       {"Content-Type": "application/json", "Referer": "https://leetcode.com"}))["data"]
+    u, days = d["matchedUser"], {}
+    for y in (year - 1, year):
+        for t, n in json.loads((u.get(f"y{y}") or {}).get("submissionCalendar") or "{}").items():
+            days[dt.datetime.fromtimestamp(int(t), dt.timezone.utc).date().isoformat()] = n
+    cr = d.get("userContestRanking")
+    return {"calendar": dict(sorted(days.items())), "ranking": u["profile"]["ranking"],
+            "totals": {x["difficulty"]: x["count"] for x in d["allQuestionsCount"]},
+            "contests": cr["attendedContestsCount"] if cr else sum(1 for h in d.get("userContestRankingHistory") or [] if h["attended"]),
+            "contest_rating": round(cr["rating"]) if cr else None, "contest_rank": cr["globalRanking"] if cr else None,
+            "contest_top": cr["topPercentage"] if cr else None}
 
 
 def fetch_codechef():
@@ -130,8 +156,14 @@ def fetch_codechef():
     hist = json.loads(re.search(r"all_rating = (\[.*?\]);", page, re.S).group(1))  # the profile page embeds the real contest history
     contests = [{"code": c["code"], "date": c["end_date"][:10], "rating": int(c["rating"]), "rank": int(c["rank"])} for c in hist]
     solved = re.search(r"Total Problems Solved: (\d+)", page)
+    # for the portfolio site: global and country rank, and the division (None if CodeChef changes its page)
+    ranks = re.search(r'class="rating-ranks".*?<strong>\s*([\d,]+)\s*</strong>.*?Global Rank.*?<strong>\s*([\d,]+)\s*</strong>.*?Country Rank', page, re.S)
+    div = re.search(r'class="rating-number">.*?<div>\s*\((Div[^)]*)\)', page, re.S)
     return {"rating": contests[-1]["rating"], "max": max(c["rating"] for c in contests), "contests": contests,
-            "solved": int(solved.group(1)) if solved else 0}
+            "solved": int(solved.group(1)) if solved else 0,
+            "global_rank": int(ranks.group(1).replace(",", "")) if ranks else None,
+            "country_rank": int(ranks.group(2).replace(",", "")) if ranks else None,
+            "division": div.group(1).strip() if div else None}
 
 
 def fetch_github():
