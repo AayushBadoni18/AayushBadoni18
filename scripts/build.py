@@ -27,6 +27,7 @@ LEETCODE = "AayushBadoni2005"
 CODECHEF = "aayushbadoni18"
 HACKERRANK = "AayushBadoni2005"
 HACKERRANK_STARS = 6  # HackerRank has no public API; edit by hand
+HACKERRANK_SOLVED = 200  # by hand too; keep in step with HR.solved in the site's profiles.js
 EMAIL = "iamaayushbadoni1@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/aayushbadoni/"
 URLS = {"cf": f"https://codeforces.com/profile/{CODEFORCES}", "lc": f"https://leetcode.com/u/{LEETCODE}/",
@@ -588,12 +589,13 @@ def cp_codechef(d):
 def cp_total(d, change, since):
     w, h = 340, 404
     iw, ih = w - 2 * M, h - 2 * MY
-    parts = [("Codeforces", d["cf"]["solved"], cf_rank(d["cf"]["rating"])[1]), ("LeetCode", d["lc"]["solved"]["All"], LC[1]), ("CodeChef", d["cc"]["solved"], CC_STAR)]
+    parts = [("Codeforces", d["cf"]["solved"], cf_rank(d["cf"]["rating"])[1]), ("LeetCode", d["lc"]["solved"]["All"], LC[1]),
+             ("HackerRank", HACKERRANK_SOLVED, HR), ("CodeChef", d["cc"]["solved"], CC_STAR)]
     total, contests = sum(p[1] for p in parts), len(d["cf"]["ratings"]) + len(d["cc"]["contests"])
     top = max(p[1] for p in parts)
     rows_ = ""
     for i, (name, n, c) in enumerate(parts):  # bars share one scale, so their lengths compare directly
-        y = 232 + i * 38
+        y = 224 + i * 32
         rows_ += (tx(28, y, name, "b", 14.5) + tx(iw - 28, y, n, "d", 16, None, "end")
                   + f'<rect x="28" y="{y + 9}" width="{iw - 56}" height="7" rx="3.5" fill="{c}" fill-opacity=".16"/>'
                     f'<rect x="28" y="{y + 9}" width="{(iw - 56) * n / top:.1f}" height="7" rx="3.5" fill="{c}" class="wide" {delay(.3 + i * .2)}/>')
@@ -983,7 +985,7 @@ def readme(d, bw, life_n):
              [img("cp-leetcode", 490, f"LeetCode: {lc['solved']['All']} problems solved ({lc['solved']['Easy']} easy, {lc['solved']['Medium']} medium, {lc['solved']['Hard']} hard), {len(lc['badges'])} badges.", URLS["lc"]),
               img("cp-hackerrank", 340, f"HackerRank: {HACKERRANK_STARS}-star in Problem Solving.", URLS["hr"])],
              [img("cp-codechef", 490, f"CodeChef: rating {cc['rating']}, {sum(1 for f in CC_FLOORS if f <= cc['rating'])}-star, with a rating graph over {len(cc['contests'])} rated contests.", URLS["cc"]),
-              img("cp-total", 340, f"Across platforms: {cf['solved'] + lc['solved']['All'] + cc['solved']} problems solved, {len(cf['ratings']) + len(cc['contests'])} rated contests.")]),
+              img("cp-total", 340, f"Across platforms: {cf['solved'] + lc['solved']['All'] + HACKERRANK_SOLVED + cc['solved']} problems solved, {len(cf['ratings']) + len(cc['contests'])} rated contests.")]),
         rows([img("h-projects", ROW, "Projects")],
              [img("project-forex", ROW, "Forex Hover Pro: a Manifest V3 browser extension. Hover a price on any site and read it in your own currencies. TypeScript.", gh + "Forex-Hover")],
              [img("project-accessbridge", 470, "AccessBridge AI: a browser extension that simplifies dense text, decodes tone and describes images. JavaScript, Manifest V3, OpenRouter.", gh + "AccessBridge-AI"),
