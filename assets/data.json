@@ -34,7 +34,7 @@
    "Hard": 64
   },
   "streak": 27,
-  "active_days": 151,
+  "active_days": 150,
   "badges": [
    {
     "name": "100 Days Badge 2026",
@@ -249,7 +249,7 @@
    "2026-12-06": 3,
    "2026-12-19": 5
   },
-  "ranking": 321157,
+  "ranking": 321325,
   "totals": {
    "All": 4152,
    "Easy": 982,
@@ -262,8 +262,8 @@
   "contest_top": null
  },
  "cc": {
-  "rating": 1765,
-  "max": 1765,
+  "rating": 1801,
+  "max": 1801,
   "contests": [
    {
     "code": "START254D",
@@ -294,11 +294,17 @@
     "date": "2026-11-25",
     "rating": 1765,
     "rank": 181
+   },
+   {
+    "code": "START270B",
+    "date": "2026-12-23",
+    "rating": 1801,
+    "rank": 202
    }
   ],
-  "solved": 26,
-  "global_rank": 4846,
-  "country_rank": 4367,
+  "solved": 31,
+  "global_rank": 3844,
+  "country_rank": 3438,
   "division": "Div 2"
  },
  "gh": {
@@ -2140,6 +2146,11 @@
    ],
    [
     "2026-12-23",
+    0,
+    0
+   ],
+   [
+    "2026-12-24",
     0,
     0
    ]

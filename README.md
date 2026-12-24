@@ -18,7 +18,7 @@
 <img src="assets/h-cp.svg" width="830" alt="Competitive Programming"><br>
 <a href="https://codeforces.com/profile/AayushBadoni2005"><img src="assets/cp-codeforces.svg" width="830" alt="Codeforces: Specialist, current rating 1421, peak 1427, 19 rated contests, 429 problems solved, with a rating graph."></a><br>
 <a href="https://leetcode.com/u/AayushBadoni2005/"><img src="assets/cp-leetcode.svg" width="490" alt="LeetCode: 412 problems solved (98 easy, 250 medium, 64 hard), 3 badges."></a><a href="https://www.hackerrank.com/profile/AayushBadoni2005"><img src="assets/cp-hackerrank.svg" width="340" alt="HackerRank: 6-star in Problem Solving."></a><br>
-<a href="https://www.codechef.com/users/aayushbadoni18"><img src="assets/cp-codechef.svg" width="490" alt="CodeChef: rating 1765, 3-star, with a rating graph over 5 rated contests."></a><img src="assets/cp-total.svg" width="340" alt="Across platforms: 1067 problems solved, 24 rated contests.">
+<a href="https://www.codechef.com/users/aayushbadoni18"><img src="assets/cp-codechef.svg" width="490" alt="CodeChef: rating 1801, 4-star, with a rating graph over 6 rated contests."></a><img src="assets/cp-total.svg" width="340" alt="Across platforms: 1072 problems solved, 25 rated contests.">
 </p>
 
 <p align="center">
