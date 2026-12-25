@@ -249,14 +249,14 @@
    "2026-12-06": 3,
    "2026-12-19": 5
   },
-  "ranking": 321325,
+  "ranking": 321489,
   "totals": {
    "All": 4152,
    "Easy": 982,
    "Medium": 2166,
    "Hard": 1004
   },
-  "contests": 3,
+  "contests": 4,
   "contest_rating": null,
   "contest_rank": null,
   "contest_top": null
@@ -2151,6 +2151,11 @@
    ],
    [
     "2026-12-24",
+    0,
+    0
+   ],
+   [
+    "2026-12-25",
     0,
     0
    ]
